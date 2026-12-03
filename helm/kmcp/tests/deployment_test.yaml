@@ -196,4 +196,46 @@ tests:
           count: 1
       - contains:
           path: spec.template.spec.containers[0].args
-          content: --watch-namespaces=NAMESPACE,ns1,ns2 
+          content: --watch-namespaces=NAMESPACE,ns1,ns2
+
+  - it: should pass --metrics-secure=false when controller.metrics.secureServing is false
+    template: deployment.yaml
+    set:
+      controller.metrics.enabled: true
+      controller.metrics.secureServing: false
+      image.repository: test-repo
+      image.tag: v1.0.0
+    asserts:
+      - hasDocuments:
+          count: 1
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: --metrics-secure=false
+
+  - it: should not pass --metrics-secure=false when controller.metrics.secureServing is true
+    template: deployment.yaml
+    set:
+      controller.metrics.enabled: true
+      controller.metrics.secureServing: true
+      image.repository: test-repo
+      image.tag: v1.0.0
+    asserts:
+      - hasDocuments:
+          count: 1
+      - notContains:
+          path: spec.template.spec.containers[0].args
+          content: --metrics-secure=false
+
+  - it: should not pass --metrics-secure=false when controller.metrics.enabled is false
+    template: deployment.yaml
+    set:
+      controller.metrics.enabled: false
+      controller.metrics.secureServing: false
+      image.repository: test-repo
+      image.tag: v1.0.0
+    asserts:
+      - hasDocuments:
+          count: 1
+      - notContains:
+          path: spec.template.spec.containers[0].args
+          content: --metrics-secure=false
