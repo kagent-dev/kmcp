@@ -128,6 +128,9 @@ Create controller manager container args
 {{- end }}
 {{- if .Values.controller.metrics.enabled }}
 {{- $args = append $args (printf "--metrics-bind-address=%s" .Values.controller.metrics.bindAddress) }}
+{{- if not .Values.controller.metrics.secureServing }}
+{{- $args = append $args "--metrics-secure=false" }}
+{{- end }}
 {{- end }}
 {{- $watchNs := include "kmcp.rbacNamespaces" . | fromJsonArray }}
 {{- if $watchNs }}

@@ -56,6 +56,7 @@ The following table lists the configurable parameters of the KMCP chart and thei
 | `controller.healthProbe.bindAddress` | Health probe bind address | `:8081` |
 | `controller.metrics.enabled` | Enable metrics endpoint | `true` |
 | `controller.metrics.bindAddress` | Metrics bind address | `:8443` |
+| `controller.metrics.secureServing` | Serve metrics endpoint over HTTPS | `true` |
 
 ### RBAC Configuration
 
